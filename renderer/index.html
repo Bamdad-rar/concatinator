@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="./" />
+    <link rel="icon" href="data:," />
+    <title>Concatenate by Path</title>
+
+    <!-- Inline CSS so there's no external file to load -->
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+        line-height: 1.4;
+        color: #222;
+        background: #fff;
+      }
+      header {
+        padding: 10px 16px;
+        border-bottom: 1px solid #ddd;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .controls { display: flex; gap: 12px; align-items: center; }
+      main {
+        display: grid; grid-template-columns: 360px 1fr;
+        height: calc(100vh - 58px);
+      }
+      aside { border-right: 1px solid #eee; padding: 12px; overflow: auto; }
+      section.main { padding: 12px; overflow: auto; }
+      h1, h3 { margin: 8px 0; }
+      .muted { color: #666; }
+      #tree ul { list-style: none; padding-left: 18px; margin: 0; }
+      .tree-item { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+      .tree-item .toggle {
+        cursor: pointer; user-select: none; width: 16px; text-align: center; display: inline-block; color: #888;
+      }
+      .tree-item .toggle.empty { visibility: hidden; }
+      .tree-item .name.file { color: #333; }
+      .tree-item .name.dir { color: #0366d6; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 10px 0; }
+      .actions input[type="text"], .actions input[type="search"], .actions input:not([type]) { padding: 4px 6px; }
+      #log { background: #fafafa; border: 1px solid #eee; padding: 8px; min-height: 140px; white-space: pre-wrap; }
+      button:disabled { opacity: 0.6; cursor: not-allowed; }
+      .hint { font-size: 12px; color: #777; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Concatenate by Path</h1>
+      <div class="controls">
+        <button id="btnChooseRoot">Choose Root Directory</button>
+        <span id="rootPath" class="muted"></span>
+      </div>
+    </header>
+
+    <main>
+      <aside>
+        <h3>Tree</h3>
+        <div class="hint">The tree hides files that don't match the extensions below.</div>
+        <div id="tree"></div>
+      </aside>
+
+      <section class="main">
+        <h3>Selection</h3>
+        <div id="selectionInfo" class="muted">No items selected</div>
+
+        <div class="actions">
+          <label>
+            Header:
+            <input id="headerFormat" value="=== {path} ===" />
+          </label>
+          <label>
+            <input id="newlineBetween" type="checkbox" checked />
+            Blank line between files
+          </label>
+        </div>
+
+        <div class="actions">
+          <label>
+            File types (csv):
+            <input id="extFilter" value="py,js,sql" placeholder="e.g. py, js, sql" />
+          </label>
+          <label>
+            <input id="skipBinary" type="checkbox" checked />
+            Skip binary files
+          </label>
+          <button id="btnConcat" disabled>Concatenate → Save...</button>
+          <button id="btnCopy" disabled>Copy to Clipboard</button>
+        </div>
+
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
